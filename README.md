@@ -8,11 +8,16 @@
 
 <br>
 
+
 <!-- Previews -->
 <p align="center">
-  <img src="Preview/1.png" width="31%" alt="Preview 1">&nbsp;
-  <img src="Preview/2.png" width="31%" alt="Preview 2">&nbsp;
-  <img src="Preview/3.png" width="31%" alt="Preview 3">
+  <img src="Preview/1.png" width="90%" alt="Preview 1">
+</p>
+<p align="center">
+  <img src="Preview/2.png" width="90%" alt="Preview 2">
+</p>
+<p align="center">
+  <img src="Preview/3.png" width="90%" alt="Preview 3">
 </p>
 
 <br>
