@@ -1,0 +1,42 @@
+# MPD config
+
+mpd_host = "localhost"
+mpd_port = "6600"
+mpd_music_dir = "~/Music"
+
+# Minimal UI
+
+user_interface = "classic"
+playlist_display_mode = "classic"
+header_visibility = "no"
+titles_visibility = "no"
+statusbar_visibility = "yes"
+display_bitrate = "no"
+autocenter_mode = "yes"
+centered_cursor = "yes"
+
+# Progress
+progressbar_look = "─>─"
+progressbar_color = "default"
+progressbar_elapsed_color = "blue"
+
+# Formatting
+song_list_format = " {%a - %t}|{%f}"
+song_status_format = "{$b%t$/b by $b%a$/b}"
+now_playing_prefix = "Playing: "
+now_playing_suffix = ""
+
+# Highlighting
+current_item_prefix = "$b$(default)$r"
+current_item_suffix = "$/r$/b$(end)"
+
+# Colors
+colors_enabled = "yes"
+main_window_color = "default"
+header_window_color = "default"
+volume_color = "default"
+statusbar_color = "default"
+statusbar_time_color = "default"
+player_state_color = "default"
+color1 = "default"
+color2 = "default"

@@ -1,0 +1,23 @@
+# Starship config
+
+format = """$os$directory$git_branch$character"""
+add_newline = true
+
+[os]
+disabled = false
+style = "bg:{{colors.primary_container.default.hex}} fg:{{colors.on_primary_container.default.hex}} bold"
+format = "[](fg:{{colors.primary_container.default.hex}})[ 󰌪 ]($style)[](fg:{{colors.primary_container.default.hex}} bg:{{colors.secondary_fixed_dim.default.hex}})"
+
+[directory]
+style = "bg:{{colors.secondary_fixed_dim.default.hex}} fg:{{colors.surface.default.hex}} bold"
+format = "[ 󰉋 $path ]($style)[](fg:{{colors.secondary_fixed_dim.default.hex}}) "
+truncation_length = 3
+truncation_symbol = "…/"
+
+[git_branch]
+style = "bg:{{colors.tertiary_container.default.hex}} fg:{{colors.on_tertiary_container.default.hex}} bold"
+format = "[](fg:{{colors.tertiary_container.default.hex}})[ 󰘬 $branch ]($style)[](fg:{{colors.tertiary_container.default.hex}}) "
+
+[character]
+success_symbol = "[➤](bold {{colors.primary_container.default.hex}}) "
+error_symbol = "[➤](bold {{colors.error_container.default.hex}}) "

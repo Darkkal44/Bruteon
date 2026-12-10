@@ -1,0 +1,50 @@
+# Matugen Config
+[config]
+reload_apps = true
+
+[templates.hyprland]
+input_path = '~/.config/matugen/templates/colors.conf'
+output_path = '~/.cache/matugen/variants/light/colors.conf'
+
+[templates.hyprland_lua]
+input_path = '~/.config/matugen/templates/colors.lua'
+output_path = '~/.cache/matugen/variants/light/colors.lua'
+
+[templates.fish]
+input_path = '~/.config/matugen/templates/colors.fish'
+output_path = '~/.cache/matugen/variants/light/colors.fish'
+
+[templates.starship]
+input_path = '~/.config/matugen/templates/starship.toml'
+output_path = '~/.cache/matugen/variants/light/starship.toml'
+
+[templates.nvim_bruteon]
+input_path = '~/.config/matugen/templates/nvim_template.lua'
+output_path = '~/.cache/matugen/variants/light/nvim.lua'
+
+
+[templates.quickshell]
+input_path = '~/.config/matugen/templates/quickshell.json'
+output_path = '~/.config/quickshell/data/colors.json'
+
+# Dark variants
+
+[templates.hyprland_dark]
+input_path = '~/.config/matugen/templates/dark/colors.conf'
+output_path = '~/.cache/matugen/variants/dark/colors.conf'
+
+[templates.hyprland_lua_dark]
+input_path = '~/.config/matugen/templates/dark/colors.lua'
+output_path = '~/.cache/matugen/variants/dark/colors.lua'
+
+[templates.fish_dark]
+input_path = '~/.config/matugen/templates/dark/colors.fish'
+output_path = '~/.cache/matugen/variants/dark/colors.fish'
+
+[templates.starship_dark]
+input_path = '~/.config/matugen/templates/dark/starship.toml'
+output_path = '~/.cache/matugen/variants/dark/starship.toml'
+
+[templates.nvim_bruteon_dark]
+input_path = '~/.config/matugen/templates/dark/nvim_template.lua'
+output_path = '~/.cache/matugen/variants/dark/nvim.lua'

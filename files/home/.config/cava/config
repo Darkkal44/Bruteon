@@ -1,0 +1,33 @@
+[general]
+framerate = 60
+autosens = 1
+sensitivity = 100
+
+# Chunky, heavy block pillars
+bar_width = 4
+bar_spacing = 2
+center_align = 1
+max_height = 100
+
+[input]
+method = pipewire
+source = auto
+
+[output]
+method = noncurses
+synchronized_sync = 1
+show_idle_bar_heads = 1
+
+[color]
+background = default
+gradient = 0
+horizontal_gradient = 1
+horizontal_gradient_color_1 = '#f7a197'
+horizontal_gradient_color_2 = '#9ad5ee'
+horizontal_gradient_color_3 = '#73c5e8'
+horizontal_gradient_color_4 = '#e8c873'
+horizontal_gradient_color_5 = '#eed89a'
+
+[smoothing]
+monstercat = 1
+noise_reduction = 75

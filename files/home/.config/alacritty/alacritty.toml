@@ -1,0 +1,38 @@
+# Alacritty Config
+[general]
+import = ["~/.config/alacritty/colors.toml"]
+
+[window]
+decorations = "None"
+opacity = 1.0
+
+[window.padding]
+x = 24
+y = 24
+
+[font]
+size = 9
+
+[font.normal]
+family = "JetBrainsMono Nerd Font"
+style = "Regular"
+
+[font.bold]
+family = "JetBrainsMono Nerd Font"
+style = "Bold"
+
+[font.offset]
+x = 0
+y = -1
+
+[terminal.shell]
+program = "/usr/bin/fish"
+
+[cursor.style]
+shape = "Beam"
+blinking = "On"
+
+[[keyboard.bindings]]
+key = "Return"
+mods = "Shift"
+chars = "\u001B\r"

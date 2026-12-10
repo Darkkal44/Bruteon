@@ -1,0 +1,20 @@
+{
+  "surface": "{{colors.surface.default.hex}}",
+  "surface_container": "{{colors.surface_container.default.hex}}",
+  "surface_variant": "{{colors.surface_variant.default.hex}}",
+  "primary": "{{colors.primary.default.hex}}",
+  "primary_container": "{{colors.primary_container.default.hex}}",
+  "on_primary_container": "{{colors.on_primary_container.default.hex}}",
+  "on_surface": "{{colors.on_surface.default.hex}}",
+  "on_surface_variant": "{{colors.on_surface_variant.default.hex}}",
+  "outline": "{{colors.outline.default.hex}}",
+  "outline_variant": "{{colors.outline_variant.default.hex}}",
+  "base": "{{colors.on_surface.default.hex}}",
+  "container": "{{colors.on_surface_variant.default.hex}}",
+  "ink": "{{colors.surface.default.hex}}",
+  "peach": "{{colors.primary.default.hex}}",
+  "rose": "{{colors.error.default.hex}}",
+  "mint": "{{colors.tertiary.default.hex}}",
+  "lavender": "{{colors.secondary.default.hex}}",
+  "yellow": "{{colors.tertiary_fixed_dim.default.hex}}"
+}

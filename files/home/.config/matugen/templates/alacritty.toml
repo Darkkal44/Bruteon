@@ -1,0 +1,32 @@
+# Alacritty template
+[colors.primary]
+background = '{{colors.primary_fixed.default.hex}}'
+foreground = '{{colors.surface.default.hex}}'
+
+[colors.cursor]
+text = '{{colors.primary_fixed.default.hex}}'
+cursor = '{{colors.surface.default.hex}}'
+
+[colors.selection]
+text = '{{colors.surface.default.hex}}'
+background = '{{colors.primary_fixed_dim.default.hex}}'
+
+[colors.normal]
+black   = '{{colors.surface.default.hex}}'
+red     = '{{colors.error.light.hex}}'
+green   = '{{colors.tertiary.light.hex}}'
+yellow  = '{{colors.secondary.light.hex}}'
+blue    = '{{colors.primary.light.hex}}'
+magenta = '{{colors.primary.light.hex}}'
+cyan    = '{{colors.tertiary.light.hex}}'
+white   = '{{colors.surface.default.hex}}'
+
+[colors.bright]
+black   = '{{colors.outline.light.hex}}'
+red     = '{{colors.error.light.hex}}'
+green   = '{{colors.tertiary.light.hex}}'
+yellow  = '{{colors.secondary.light.hex}}'
+blue    = '{{colors.primary.light.hex}}'
+magenta = '{{colors.primary.light.hex}}'
+cyan    = '{{colors.tertiary.light.hex}}'
+white   = '{{colors.surface.default.hex}}'

@@ -1,0 +1,91 @@
+# Compositor
+hyprland
+hyprpm
+hypridle
+hyprpicker
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk
+xdg-utils
+
+# Shell
+quickshell
+qt6-5compat
+qt6-svg
+qt6-imageformats
+qt6-wayland
+qt6-multimedia
+qt6-multimedia-ffmpeg
+qt6-declarative
+
+# Desktop
+awww
+matugen
+cliphist
+wl-clipboard
+grim
+slurp
+brightnessctl
+playerctl
+gpu-screen-recorder
+libnotify
+sound-theme-freedesktop
+
+# Audio
+pipewire
+pipewire-pulse
+pipewire-alsa
+pipewire-jack
+wireplumber
+libpulse
+
+# Network
+networkmanager
+bluez
+bluez-utils
+
+# Terminal
+alacritty
+fish
+starship
+fastfetch
+cava
+mpd
+mpd-mpris
+ncmpcpp
+neovim
+ripgrep
+fd
+tree-sitter-cli
+
+# Apps
+firefox
+mpv
+thunar
+xfconf
+zenity
+
+# Theming
+ttf-jetbrains-mono-nerd
+noto-fonts
+noto-fonts-emoji
+papirus-icon-theme
+imagemagick
+ffmpeg
+
+# Tools
+base-devel
+git
+cmake
+meson
+cpio
+pkgconf
+python
+python-gobject
+jq
+curl
+unzip
+pciutils
+pacman-contrib
+
+# Login
+sddm

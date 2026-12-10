@@ -1,0 +1,12 @@
+{
+    "btAutoConnect": true,
+    "clock24": true,
+    "darkFrom": 19,
+    "darkTo": 7,
+    "lyricsLead": 0.3,
+    "notifTimeout": 5,
+    "shadowDepth": 1,
+    "tempF": false,
+    "themeMode": 1,
+    "visualizer": true
+}

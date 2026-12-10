@@ -1,0 +1,8 @@
+module qs.services
+singleton Theme 1.0 Theme.qml
+singleton AppState 1.0 AppState.qml
+singleton MediaService 1.0 MediaService.qml
+singleton LyricsService 1.0 LyricsService.qml
+singleton Settings 1.0 Settings.qml
+singleton PrivacyService 1.0 PrivacyService.qml
+singleton IslandService 1.0 IslandService.qml

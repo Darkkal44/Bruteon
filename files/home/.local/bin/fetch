@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+
+# --- Neo-Brutalist Terminal Fetch ---
+
+# Palette (Matching MaterialOS / Hyprland)
+C_DARK="\e[38;2;22;17;16m"
+BG_CORAL="\e[48;2;255;179;161m"
+BG_GREEN="\e[48;2;197;225;165m"
+FG_CORAL="\e[38;2;255;179;161m"
+FG_GREEN="\e[38;2;197;225;165m"
+FG_YELLOW="\e[38;2;230;184;0m"
+FG_BLUE="\e[38;2;74;123;176m"
+FG_PURPLE="\e[38;2;180;120;200m"
+FG_MUTED="\e[38;2;138;117;110m"
+BOLD="\e[1m"
+RESET="\e[0m"
+
+# System Info
+HN="${HOSTNAME:-$(cat /etc/hostname 2>/dev/null || uname -n)}"
+USER_HOST="${USER}@${HN}"
+OS="Arch Linux x86_64"
+KERNEL="$(uname -r)"
+WM="Hyprland (Wayland)"
+SHELL_NAME="$(basename "$SHELL")"
+PKGS="$(pacman -Qq 2>/dev/null | wc -l) (pacman)"
+UPTIME="$(uptime -p 2>/dev/null | sed -e 's/up //' -e 's/ hours\?/h/' -e 's/ hour\?/h/' -e 's/ minutes\?/m/' -e 's/ minute\?/m/' -e 's/ days\?/d/' -e 's/ day\?/d/')"
+
+echo ""
+# Top Border
+echo -e "  ${C_DARK}╭──────────────────────────────────╮${RESET}"
+
+# Header Badges
+echo -e "  ${C_DARK}│${RESET} ${BG_CORAL}${C_DARK}${BOLD} 󰣇 ARCH LINUX ${RESET} ${BG_GREEN}${C_DARK}${BOLD} 󱂬 HYPRLAND ${RESET}    ${C_DARK}│█${RESET}"
+
+# Divider
+echo -e "  ${C_DARK}├──────────────────────────────────┤█${RESET}"
+
+# System Information Lines
+printf "  ${C_DARK}│${RESET}  ${BOLD}${C_DARK}󰀉  user${RESET}    ${FG_MUTED}›${RESET}  %-17.17s ${C_DARK}│█${RESET}\n" "$USER_HOST"
+printf "  ${C_DARK}│${RESET}  ${BOLD}${C_DARK}󰣇  os${RESET}      ${FG_MUTED}›${RESET}  %-17.17s ${C_DARK}│█${RESET}\n" "$OS"
+printf "  ${C_DARK}│${RESET}  ${BOLD}${C_DARK}󰌢  kernel${RESET}  ${FG_MUTED}›${RESET}  %-17.17s ${C_DARK}│█${RESET}\n" "$KERNEL"
+printf "  ${C_DARK}│${RESET}  ${BOLD}${C_DARK}󱂬  wm${RESET}      ${FG_MUTED}›${RESET}  %-17.17s ${C_DARK}│█${RESET}\n" "$WM"
+printf "  ${C_DARK}│${RESET}  ${BOLD}${C_DARK}󰉋  shell${RESET}   ${FG_MUTED}›${RESET}  %-17.17s ${C_DARK}│█${RESET}\n" "$SHELL_NAME"
+printf "  ${C_DARK}│${RESET}  ${BOLD}${C_DARK}󰏖  pkgs${RESET}    ${FG_MUTED}›${RESET}  %-17.17s ${C_DARK}│█${RESET}\n" "$PKGS"
+printf "  ${C_DARK}│${RESET}  ${BOLD}${C_DARK}󱎫  uptime${RESET}  ${FG_MUTED}›${RESET}  %-17.17s ${C_DARK}│█${RESET}\n" "$UPTIME"
+
+# Divider
+echo -e "  ${C_DARK}├──────────────────────────────────┤█${RESET}"
+
+# Palette Swatches
+echo -e "  ${C_DARK}│${RESET}  ${FG_CORAL}███${RESET}  ${FG_GREEN}███${RESET}  ${FG_YELLOW}███${RESET}  ${FG_BLUE}███${RESET}  ${FG_PURPLE}███${RESET}  ${C_DARK}███${RESET}    ${C_DARK}│█${RESET}"
+
+# Bottom Border & Hard Shadow
+echo -e "  ${C_DARK}╰──────────────────────────────────╯█${RESET}"
+echo -e "   ${C_DARK}▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀█${RESET}"
+echo ""
