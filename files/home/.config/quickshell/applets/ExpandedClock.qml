@@ -321,7 +321,7 @@ ShellRoot {
 
         HyprlandFocusGrab {
             id: grab
-            windows: AppState.barWindow ? [ window, AppState.barWindow ] : [ window ]
+            windows: AppState.panelWindows([ window ])
             active: AppState.clockOpen
             onCleared: if (clockGuard.passed) root.closePanel()
         }

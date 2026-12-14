@@ -511,7 +511,7 @@ ShellRoot {
 
         HyprlandFocusGrab {
             id: focusGrab
-            windows: AppState.barWindow ? [ window, AppState.barWindow ] : [ window ]
+            windows: AppState.panelWindows([ window ])
             active: root.isReady && !root.isClosing
             onCleared: {
                 if (root.isReady) {

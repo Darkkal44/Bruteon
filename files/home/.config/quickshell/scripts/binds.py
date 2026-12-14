@@ -23,7 +23,7 @@ EXEC = [
     ("alacritty", "Terminal"), ("Thunar", "File manager"), ("firefox", "Browser"),
     ("screenshot.sh region", "Screenshot area"), ("screenshot.sh", "Screenshot"),
     ("record-region", "Record area"), ("hypr-record", "Record screen"),
-    ("set-volume -l", "Volume up"), ("5%-\"", "Volume down"), ("set-mute", "Mute"),
+    ("set-volume -l", "Volume up"), ("5%-\"", "Volume down"), ("set-mute @DEFAULT_AUDIO_SOURCE@", "Mic mute"), ("set-mute", "Mute"),
     ("set 5%+", "Brightness up"), ("set 5%-", "Brightness down"),
 ]
 DIRS = {"l": "left", "r": "right", "u": "up", "d": "down"}

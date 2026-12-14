@@ -5,6 +5,7 @@ ROOT="$(cd "$(dirname "$0")" && pwd)"
 FILES="$ROOT/files"
 STAMP="$(date +%Y%m%d-%H%M%S)"
 BACKUP="$HOME/.bruteon-backup/$STAMP"
+MANIFEST="$HOME/.local/share/bruteon/install-manifest"
 
 yes=0 dry=0 packages=1 system=1 dev="" login=1 walls=1
 
@@ -115,18 +116,33 @@ keep() {
 
 # Files
 step "Copying the configs (old ones go to $BACKUP)"
+if [[ $dry == 1 ]]; then
+    echo "would write: $MANIFEST"
+else
+    mkdir -p "$(dirname "$MANIFEST")"
+    printf '# bruteon install manifest v1\n# paths are relative to %s\n' "$HOME" > "$MANIFEST"
+fi
+record() { [[ $dry == 1 ]] && return 0; printf '%s\n' "$1" >> "$MANIFEST"; }
 while IFS= read -r -d '' file; do
     rel="${file#"$FILES/home/"}"
     [[ "$rel" == .config/quickshell/assets/avatar.png && -e "$HOME/$rel" ]] && continue
+    [[ "$rel" == .config/hypr/custom.lua && -e "$HOME/$rel" ]] && continue
+    # Keep the user's settings (scale, bar monitors, theme mode, ...) on reinstall.
+    [[ "$rel" == .config/quickshell/data/settings.json && -e "$HOME/$rel" ]] && { record "$rel"; continue; }
     keep "$HOME/$rel"
     run mkdir -p "$(dirname "$HOME/$rel")"
     run cp -a "$file" "$HOME/$rel"
+    record "$rel"
 done < <(find "$FILES/home" \( -type f -o -type l \) -not -path "$FILES/home/Pictures/*" -print0)
 
 seed() {
-    local file="$HOME/.config/quickshell/data/$1"
-    [[ -e "$file" ]] && return 0
+    local rel=".config/quickshell/data/$1" file="$HOME/.config/quickshell/data/$1"
+    if [[ -e "$file" ]]; then
+        record "$rel"
+        return 0
+    fi
     if [[ $dry == 1 ]]; then echo "would create: $file"; else echo "$2" > "$file"; fi
+    record "$rel"
 }
 # VM marker, read by the Hyprland config
 if virtual; then
@@ -188,10 +204,24 @@ seed launch_history.json '{"launches": {}}'
 default="$(cat "$FILES/wallpaper")"
 run mkdir -p "$HOME/Pictures/Wallpapers" "$HOME/Videos" "$HOME/Downloads" "$HOME/Music" "$HOME/.config/mpd/playlists"
 if [[ $walls == 1 ]]; then
-    run cp -rn "$FILES/home/Pictures/Wallpapers/." "$HOME/Pictures/Wallpapers/" || true
+    while IFS= read -r -d '' wall; do
+        rel="${wall#"$FILES/home/Pictures/Wallpapers/"}"
+        dest="$HOME/Pictures/Wallpapers/$rel"
+        if [[ ! -e "$dest" ]]; then
+            run cp -a "$wall" "$dest"
+            record "Pictures/Wallpapers/$rel"
+        elif cmp -s "$wall" "$dest"; then
+            record "Pictures/Wallpapers/$rel"
+        fi
+    done < <(find "$FILES/home/Pictures/Wallpapers" -type f -print0)
 fi
-[[ -e "$HOME/Pictures/Wallpapers/$default" ]] || run cp "$FILES/home/Pictures/Wallpapers/$default" "$HOME/Pictures/Wallpapers/"
-run chmod +x "$HOME"/.local/bin/fetch "$HOME"/.local/bin/hypr-record.sh "$HOME"/.local/bin/hypr-record-region.sh "$HOME"/.config/quickshell/scripts/apply_mode.sh "$HOME"/.config/quickshell/scripts/apply_wallpaper.sh
+if [[ ! -e "$HOME/Pictures/Wallpapers/$default" ]]; then
+    run cp "$FILES/home/Pictures/Wallpapers/$default" "$HOME/Pictures/Wallpapers/"
+    record "Pictures/Wallpapers/$default"
+elif [[ $walls == 0 ]] && cmp -s "$FILES/home/Pictures/Wallpapers/$default" "$HOME/Pictures/Wallpapers/$default"; then
+    record "Pictures/Wallpapers/$default"
+fi
+run chmod +x "$HOME"/.local/bin/fetch "$HOME"/.local/bin/hypr-record.sh "$HOME"/.local/bin/hypr-record-region.sh "$HOME"/.config/quickshell/scripts/apply_mode.sh "$HOME"/.config/quickshell/scripts/apply_wallpaper.sh "$HOME"/.config/quickshell/scripts/start_shell.sh "$HOME"/.config/quickshell/scripts/restart_shell.sh
 
 # Theme
 theme() {
@@ -212,6 +242,18 @@ step "Building the colour theme from the wallpaper"
 if [[ $dry == 1 ]]; then
     echo "would generate colours from $default"
 else
+    for rel in \
+        .config/alacritty/colors.toml \
+        .config/fish/conf.d/matugen_colors.fish \
+        .config/starship.toml \
+        .config/gtk-3.0/settings.ini \
+        .config/gtk-4.0/gtk.css \
+        .local/share/themes/Brutal-dark \
+        .local/share/themes/Brutal-light \
+        .local/share/icons/Brutal-dark \
+        .local/share/icons/Brutal-light; do
+        keep "$HOME/$rel"
+    done
     theme
     command -v fc-cache >/dev/null && fc-cache -f >/dev/null
     echo "$HOME/Pictures/Wallpapers/$default" > "$HOME/.local/share/bruteon/pending"

@@ -258,7 +258,7 @@ Process {
 
         HyprlandFocusGrab {
             id: grab
-            windows: AppState.barWindow ? [ window, AppState.barWindow ] : [ window ]
+            windows: AppState.panelWindows([ window ])
             active: root.isOpened && AppState.wallpaperOpen
             onCleared: {
                 if (root.isOpened) root.closeApplet();

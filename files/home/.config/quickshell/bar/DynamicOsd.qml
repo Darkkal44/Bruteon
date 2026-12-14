@@ -11,8 +11,9 @@ Item {
 
     property bool isReady: false
     property bool volumeActive: false
+    property bool micOsdActive: false
     property bool brightnessActive: false
-    property bool anyActive: volumeActive || brightnessActive
+    property bool anyActive: volumeActive || micOsdActive || brightnessActive
 
     // Clipboard
     property bool clipboardActive: false
@@ -388,16 +389,24 @@ Item {
 
     property string lastActiveOsd: ""
     property string activeType: (lastActiveOsd === "volume" && volumeActive) ? "volume" :
+                                (lastActiveOsd === "microphone" && micOsdActive) ? "microphone" :
                                 (lastActiveOsd === "brightness" && brightnessActive) ? "brightness" :
                                 volumeActive ? "volume" :
+                                micOsdActive ? "microphone" :
                                 brightnessActive ? "brightness" : ""
 
-    // Volume & Brightness
+    // Volume, Microphone & Brightness
     property var activeSink: Pipewire.defaultAudioSink
     property real volumeLevel: activeSink && activeSink.audio ? activeSink.audio.volume : 0.0
     property bool isMuted: activeSink && activeSink.audio ? activeSink.audio.muted : false
     property real lastVolume: -1.0
     property bool lastMuted: false
+
+    property var activeSource: Pipewire.defaultAudioSource
+    property real micLevel: activeSource && activeSource.audio ? Math.max(0.0, Math.min(1.0, activeSource.audio.volume)) : 0.0
+    property bool micMuted: activeSource && activeSource.audio ? activeSource.audio.muted : false
+    property real lastMicVolume: -1.0
+    property bool lastMicMuted: false
 
     property string backlightFolder: ""
     property real currentBrightness: 0.0
@@ -409,6 +418,10 @@ Item {
             volumeActive = true;
             volumeTimer.restart();
             lastActiveOsd = "volume";
+        } else if (type === "microphone") {
+            micOsdActive = true;
+            micTimer.restart();
+            lastActiveOsd = "microphone";
         } else if (type === "brightness") {
             brightnessActive = true;
             brightnessTimer.restart();
@@ -421,6 +434,11 @@ Item {
         if (osd.volumeLevel === 0.0) return "󰕿";
         if (osd.volumeLevel < 0.5) return "󰖀";
         return "󰕾";
+    }
+
+    function getMicIcon() {
+        if (!osd.activeSource || !osd.activeSource.audio || osd.micMuted) return "󰍭";
+        return "󰍬";
     }
 
     function getBrightnessIcon() {
@@ -500,7 +518,7 @@ Item {
     }
 
     PwObjectTracker {
-        objects: [ Pipewire.defaultAudioSink ]
+        objects: [ Pipewire.defaultAudioSink, Pipewire.defaultAudioSource ]
     }
 
     Connections {
@@ -533,11 +551,48 @@ Item {
         }
     }
 
+    Connections {
+        target: osd.activeSource ? osd.activeSource.audio : null
+        ignoreUnknownSignals: true
+
+        function onVolumeChanged() {
+            var currentVol = osd.activeSource && osd.activeSource.audio ? osd.activeSource.audio.volume : 0.0;
+            if (osd.isReady) {
+                if (osd.lastMicVolume !== -1.0 && osd.lastMicVolume !== currentVol) {
+                    osd.triggerOsd("microphone");
+                }
+                osd.lastMicVolume = currentVol;
+            } else {
+                osd.lastMicVolume = currentVol;
+            }
+        }
+
+        function onMutedChanged() {
+            var currentMute = osd.activeSource && osd.activeSource.audio ? osd.activeSource.audio.muted : false;
+            if (osd.isReady) {
+                if (osd.lastMicVolume !== -1.0 && osd.lastMicMuted !== currentMute) {
+                    osd.triggerOsd("microphone");
+                }
+                osd.lastMicMuted = currentMute;
+            } else {
+                osd.lastMicMuted = currentMute;
+                osd.lastMicVolume = osd.activeSource && osd.activeSource.audio ? osd.activeSource.audio.volume : 0.0;
+            }
+        }
+    }
+
     Timer {
         id: volumeTimer
         interval: 2000
         repeat: false
         onTriggered: volumeActive = false
+    }
+
+    Timer {
+        id: micTimer
+        interval: 2000
+        repeat: false
+        onTriggered: micOsdActive = false
     }
 
     Timer {

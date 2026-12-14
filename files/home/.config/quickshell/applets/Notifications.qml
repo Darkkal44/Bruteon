@@ -681,7 +681,7 @@ ShellRoot {
 
         // Outside click
         HyprlandFocusGrab {
-            windows: AppState.barWindow ? [ sidebarWindow, AppState.barWindow ] : [ sidebarWindow ]
+            windows: AppState.panelWindows([ sidebarWindow ])
             active: root.isReady
             onCleared: root.closeSidebar()
         }

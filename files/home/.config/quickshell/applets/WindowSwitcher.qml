@@ -245,7 +245,7 @@ ShellRoot {
         // Grab
         HyprlandFocusGrab {
             id: grab
-            windows: AppState.barWindow ? [ window, AppState.barWindow ] : [ window ]
+            windows: AppState.panelWindows([ window ])
             active: root.isReady && AppState.switcherOpen
             onCleared: {
                 if (root.isReady) root.closeSwitcher();

@@ -1,0 +1,33 @@
+-- Bruteon personal overrides
+--
+-- This file is loaded after hyprland.lua and is never overwritten by
+-- install.sh. Put your own keybinds, autostarts and decoration changes here.
+-- Use Settings > System > Edit overrides (it reloads Hyprland when you close
+-- the editor) or run `hyprctl reload` after editing this file yourself.
+--
+-- Keybinds
+-- hl.bind("SUPER + Q", hl.dsp.exec_cmd("alacritty -e fish"))
+-- hl.bind("SUPER + SHIFT + Q", hl.dsp.window.close())
+--
+-- Autostarts
+-- hl.on("hyprland.start", function()
+--     hl.exec_cmd("nm-applet --indicator")
+--     hl.exec_cmd("blueman-applet")
+-- end)
+--
+-- Decorations and gaps
+-- hl.config({
+--     general = {
+--         gaps_in = 8,
+--         gaps_out = 16,
+--         border_size = 2,
+--     },
+--     decoration = {
+--         rounding = 16,
+--         blur = { enabled = false },
+--         shadow = { enabled = true, range = 12 },
+--     },
+-- })
+--
+-- Animations
+-- hl.config({ animations = { enabled = false } })

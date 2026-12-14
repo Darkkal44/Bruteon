@@ -287,7 +287,7 @@ ShellRoot {
 
         HyprlandFocusGrab {
             id: grab
-            windows: AppState.barWindow ? [ window, AppState.barWindow ] : [ window ]
+            windows: AppState.panelWindows([ window ])
             active: root.isReady && AppState.searchOpen
             onCleared: {
                 if (root.isReady) root.closeApplet();

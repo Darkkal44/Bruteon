@@ -27,6 +27,27 @@ Singleton {
     property bool settingsOpen: false
 
     property var barWindow: null
+    property var barWindows: []
+
+    function addBarWindow(win) {
+        if (!win || barWindows.indexOf(win) >= 0) return;
+        barWindows = barWindows.concat([win]);
+        if (!barWindow) barWindow = win;
+    }
+
+    function removeBarWindow(win) {
+        barWindows = barWindows.filter(function(item) { return item !== win; });
+        if (barWindow === win) barWindow = barWindows.length > 0 ? barWindows[0] : null;
+    }
+
+    // Every panel focus grab needs all bar windows, not just the primary one.
+    function panelWindows(extra) {
+        var list = [];
+        var seed = extra || [];
+        for (var i = 0; i < seed.length; i++) if (seed[i] && list.indexOf(seed[i]) < 0) list.push(seed[i]);
+        for (var j = 0; j < barWindows.length; j++) if (barWindows[j] && list.indexOf(barWindows[j]) < 0) list.push(barWindows[j]);
+        return list;
+    }
 
     // Exclusive
     readonly property var panelFlags: ["clockOpen", "dashboardOpen", "notificationsOpen", "tasksOpen", "bluetoothOpen", "wifiOpen", "powerOpen", "searchOpen", "clipboardOpen", "wallpaperOpen", "switcherOpen", "nowPlayingOpen", "settingsOpen"]

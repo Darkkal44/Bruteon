@@ -84,7 +84,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("wl-paste --type text --watch cliphist store")
     hl.exec_cmd("wl-paste --type image --watch cliphist store")
     -- Software rendering in a VM
-    hl.exec_cmd((in_vm and "env QT_QUICK_BACKEND=software LIBGL_ALWAYS_SOFTWARE=1 " or "") .. "quickshell -p ~/.config/quickshell/shell.qml")
+    hl.exec_cmd("~/.config/quickshell/scripts/start_shell.sh")
     hl.exec_cmd("hypridle")
 
     -- Portal
@@ -144,6 +144,7 @@ end
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+"), { repeating = true })
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), { repeating = true })
 hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true })
+hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), { locked = true })
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -q set 5%+; qs ipc -n call osd brightness"), { repeating = true })
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -q set 5%-; qs ipc -n call osd brightness"), { repeating = true })
 
@@ -184,3 +185,14 @@ end
 hl.on("hyprland.start", function()
     hl.exec_cmd("test -e ~/.local/share/bruteon/pending && " .. (in_vm and "env LIBGL_ALWAYS_SOFTWARE=1 " or "") .. "alacritty -e bash ~/.local/share/bruteon/first_run.sh")
 end)
+
+-- Personal overrides. This file is not replaced by install.sh, so binds,
+-- autostarts and decoration changes survive updates.
+local custom = io.open((os.getenv("HOME") or "") .. "/.config/hypr/custom.lua", "r")
+if custom then
+    custom:close()
+    local ok, err = pcall(dofile, (os.getenv("HOME") or "") .. "/.config/hypr/custom.lua")
+    if not ok then
+        print("Bruteon: custom.lua failed: " .. tostring(err))
+    end
+end

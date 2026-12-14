@@ -11,6 +11,11 @@ Singleton {
     property alias darkFrom: adapter.darkFrom
     property alias darkTo: adapter.darkTo
     property alias shadowDepth: adapter.shadowDepth
+    property alias uiScale: adapter.uiScale
+
+    // Bar
+    property alias barMode: adapter.barMode
+    property alias barMonitors: adapter.barMonitors
 
     // Time
     property alias clock24: adapter.clock24
@@ -50,6 +55,36 @@ Singleton {
         : (hour >= darkFrom && hour < darkTo)
     readonly property bool dark: themeMode === 1 || (themeMode === 2 && scheduleDark)
 
+    // Bar monitors
+    // 0 = primary only, 1 = every monitor, 2 = the monitors picked below.
+    readonly property var barScreens: {
+        var screens = Quickshell.screens || [];
+        if (screens.length === 0) return [];
+        if (barMode === 1) return screens;
+        if (barMode === 2) {
+            var names = barMonitorNames();
+            var picked = screens.filter(function(screen) { return names.indexOf(screen.name) >= 0; });
+            return picked.length > 0 ? picked : screens.slice(0, 1);
+        }
+        return screens.slice(0, 1);
+    }
+
+    function barMonitorNames() {
+        return (barMonitors || "").split(",").map(function(name) { return name.trim(); }).filter(function(name) { return name !== ""; });
+    }
+
+    function barMonitorEnabled(name) {
+        return barMonitorNames().indexOf(name) >= 0;
+    }
+
+    function setBarMonitor(name, enabled) {
+        var names = barMonitorNames();
+        var at = names.indexOf(name);
+        if (enabled && at < 0) names.push(name);
+        if (!enabled && at >= 0) names.splice(at, 1);
+        barMonitors = names.join(",");
+    }
+
     Timer {
         interval: 30000
         running: root.themeMode === 2
@@ -71,6 +106,10 @@ Singleton {
     // Helpers
     function toggleDark() {
         themeMode = dark ? 0 : 1;
+    }
+
+    function saveNow() {
+        file.writeAdapter();
     }
 
     function timeFmt(withAmPm) {
@@ -112,6 +151,9 @@ Singleton {
             property int darkFrom: 19
             property int darkTo: 7
             property real shadowDepth: 1.0
+            property real uiScale: 1.0
+            property int barMode: 0
+            property string barMonitors: ""
             property bool clock24: false
             property bool tempF: false
             property int notifTimeout: 5
