@@ -29,7 +29,7 @@ ShellRoot {
     readonly property var islandGroups: [
         { caption: "MAIN ISLAND", items: [
             { key: "islandMusic", title: "Music", desc: "Now playing, lyrics and controls" },
-            { key: "islandOsd", title: "Volume & brightness", desc: "Sliders when you change levels" },
+            { key: "islandOsd", title: "Volume, mic & brightness", desc: "Sliders when you change levels" },
             { key: "islandBluetooth", title: "Bluetooth", desc: "Device connect popups" },
             { key: "islandWifi", title: "Wi-Fi", desc: "Connect and disconnect popups" },
             { key: "islandTimers", title: "Timers", desc: "Pomodoro and stopwatch" },
@@ -113,7 +113,7 @@ ShellRoot {
         }
 
         HyprlandFocusGrab {
-            windows: AppState.barWindow ? [ window, AppState.barWindow ] : [ window ]
+            windows: AppState.panelWindows([ window ])
             active: root.isReady && !root.isClosing
             onCleared: if (root.isReady) root.closePanel()
         }
@@ -323,6 +323,70 @@ ShellRoot {
 
                                 Item { Layout.preferredHeight: 14 }
 
+                                Text {
+                                    text: "LOOK & FEEL"
+                                    font.family: Theme.fontBold; font.weight: Font.Bold; font.pixelSize: Theme.fsCaption
+                                    color: Theme.ink; opacity: 0.5
+                                    Layout.bottomMargin: 8
+                                }
+
+                                SettingRow {
+                                    title: "Interface scale"
+                                    desc: "Grows text, icons and controls; press the reload button to apply"
+
+                                    Row {
+                                        spacing: Theme.spSm
+
+                                        Stepper {
+                                            value: Math.round(Settings.uiScale * 100)
+                                            from: 75; to: 175; step: 5
+                                            suffix: "%"
+                                            valueWidth: 64
+                                            onMoved: (v) => Settings.uiScale = v / 100
+                                        }
+
+                                        KeycapButton {
+                                            width: 28; height: 28
+                                            radius: Theme.rChip
+                                            shadowOffset: 2
+                                            icon: "󰑓"
+                                            iconSize: 13
+                                            color: Theme.mint
+                                            onClicked: root.restartShell()
+                                        }
+                                    }
+                                }
+
+                                SettingRow {
+                                    title: "Show bar on"
+                                    desc: "Primary monitor, every monitor, or a custom pick"
+                                    Segmented {
+                                        model: ["Primary", "All", "Pick"]
+                                        currentIndex: Settings.barMode
+                                        onPicked: (i) => {
+                                            Settings.barMode = i;
+                                            if (i === 2 && Settings.barMonitors === "" && Quickshell.screens.length > 0)
+                                                Settings.barMonitors = Quickshell.screens[0].name;
+                                        }
+                                    }
+                                }
+
+                                Repeater {
+                                    model: Settings.barMode === 2 ? Quickshell.screens : []
+
+                                    SettingRow {
+                                        required property var modelData
+                                        title: modelData.name
+                                        desc: modelData.width + " × " + modelData.height
+                                        KeycapSwitch {
+                                            checked: Settings.barMonitorEnabled(modelData.name)
+                                            onToggled: (v) => Settings.setBarMonitor(modelData.name, v)
+                                        }
+                                    }
+                                }
+
+                                Item { Layout.preferredHeight: 14 }
+
                                 SettingRow {
                                     title: "Auto schedule"
                                     desc: "Dark from"
@@ -468,6 +532,7 @@ ShellRoot {
                                             { icon: "󰌾", text: "Lock screen", act: "lock" },
                                             { icon: "󰐥", text: "Power menu", act: "power" },
                                             { icon: "󰑓", text: "Reload shell", act: "reload" },
+                                            { icon: "󰏫", text: "Edit overrides", act: "custom" },
                                             { icon: "󰉋", text: "Open config folder", act: "folder" },
                                             { icon: "󰂚", text: "Notification center", act: "notifs" }
                                         ]
@@ -488,7 +553,7 @@ ShellRoot {
                                 }
 
                                 Text {
-                                    text: "Config lives in ~/.config/quickshell. Settings are stored in data/settings.json."
+                                    text: "Config lives in ~/.config/quickshell. Settings are stored in data/settings.json. Your own binds, autostarts and decorations go in ~/.config/hypr/custom.lua."
                                     font.family: Theme.font; font.pixelSize: Theme.fsCaption
                                     color: Theme.ink; opacity: 0.5
                                     wrapMode: Text.WordWrap
@@ -503,9 +568,22 @@ ShellRoot {
     }
 
     // Actions
+    function restartShell() {
+        Settings.saveNow();
+        root.closePanel();
+        Quickshell.execDetached(["/bin/bash", Quickshell.env("HOME") + "/.config/quickshell/scripts/restart_shell.sh"]);
+    }
+
     function runAction(a) {
         if (a === "reload") { Quickshell.reload(false); return; }
         if (a === "folder") { Quickshell.execDetached(["xdg-open", Quickshell.env("HOME") + "/.config/quickshell"]); return; }
+        if (a === "custom") {
+            Quickshell.execDetached([
+                "alacritty", "-e", "bash", "-c", 'nvim "$1"; hyprctl reload',
+                "bash", Quickshell.env("HOME") + "/.config/hypr/custom.lua"
+            ]);
+            return;
+        }
         root.closePanel();
         if (a === "wallpaper") AppState.wallpaperOpen = true;
         else if (a === "lock") AppState.lockOpen = true;

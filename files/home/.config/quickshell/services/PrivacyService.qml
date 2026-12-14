@@ -25,10 +25,26 @@ Singleton {
         return pretty(p["application.name"] || p["application.process.binary"] || n.name);
     }
     readonly property var source: Pipewire.defaultAudioSource
+    readonly property bool hasMic: source !== null && source !== undefined
     readonly property bool micMuted: source && source.audio ? source.audio.muted : false
+    readonly property real micLevel: source && source.audio ? Math.max(0.0, Math.min(1.0, source.audio.volume)) : 0.0
 
     function toggleMic() {
         if (source && source.audio) source.audio.muted = !source.audio.muted;
+    }
+
+    function setMicLevel(v) {
+        if (source && source.audio) {
+            source.audio.volume = Math.max(0.0, Math.min(1.0, v));
+            if (source.audio.muted) source.audio.muted = false;
+        }
+    }
+
+    function adjustMic(delta) {
+        if (source && source.audio) {
+            source.audio.volume = Math.max(0.0, Math.min(1.0, source.audio.volume + delta));
+            if (delta > 0 && source.audio.muted) source.audio.muted = false;
+        }
     }
 
     PwObjectTracker {

@@ -40,7 +40,7 @@ ColumnLayout {
         var map = {
             "SUPER": "Super", "SHIFT": "Shift", "CTRL": "Ctrl", "CONTROL": "Ctrl", "ALT": "Alt",
             "Return": "Enter", "left": "←", "right": "→", "up": "↑", "down": "↓",
-            "XF86AudioRaiseVolume": "Vol +", "XF86AudioLowerVolume": "Vol −", "XF86AudioMute": "Mute",
+            "XF86AudioRaiseVolume": "Vol +", "XF86AudioLowerVolume": "Vol −", "XF86AudioMute": "Mute", "XF86AudioMicMute": "Mic mute",
             "XF86MonBrightnessUp": "Bright +", "XF86MonBrightnessDown": "Bright −",
             "XF86AudioPlay": "Play", "XF86AudioNext": "Next", "XF86AudioPrev": "Prev",
             "mouse:272": "LMB", "mouse:273": "RMB", "Caps_Lock": "Caps", "Num_Lock": "Num",
@@ -69,7 +69,7 @@ ColumnLayout {
         map[Qt.Key_Apostrophe] = "apostrophe"; map[Qt.Key_QuoteLeft] = "grave"; map[Qt.Key_Backslash] = "backslash";
         map[Qt.Key_BracketLeft] = "bracketleft"; map[Qt.Key_BracketRight] = "bracketright";
         map[Qt.Key_VolumeUp] = "XF86AudioRaiseVolume"; map[Qt.Key_VolumeDown] = "XF86AudioLowerVolume";
-        map[Qt.Key_VolumeMute] = "XF86AudioMute"; map[Qt.Key_MonBrightnessUp] = "XF86MonBrightnessUp";
+        map[Qt.Key_VolumeMute] = "XF86AudioMute"; map[Qt.Key_MicMute] = "XF86AudioMicMute"; map[Qt.Key_MonBrightnessUp] = "XF86MonBrightnessUp";
         map[Qt.Key_MonBrightnessDown] = "XF86MonBrightnessDown"; map[Qt.Key_MediaPlay] = "XF86AudioPlay";
         map[Qt.Key_MediaTogglePlayPause] = "XF86AudioPlay"; map[Qt.Key_MediaNext] = "XF86AudioNext";
         map[Qt.Key_MediaPrevious] = "XF86AudioPrev";

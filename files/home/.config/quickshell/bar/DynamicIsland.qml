@@ -46,7 +46,7 @@ Item {
     property bool smoothMusicActive: Settings.islandMusic && MediaService.hasPlayer && MediaService.cleanTitle !== ""
     property bool pomoActiveInPill: Settings.islandTimers && AppState.pomoIsRunning && !AppState.tasksOpen
     property bool swActiveInPill: Settings.islandTimers && (AppState.pomoSwRunning || AppState.pomoSwMs > 0) && !AppState.tasksOpen
-    property int activeOsdCount: (osd.volumeActive ? 1 : 0) + (osd.brightnessActive ? 1 : 0)
+    property int activeOsdCount: (osd.volumeActive ? 1 : 0) + (osd.micOsdActive ? 1 : 0) + (osd.brightnessActive ? 1 : 0)
     property int totalUpdates: osd.pacmanUpdates + osd.aurUpdates
     property bool updatesOsdActive: false
 
@@ -479,6 +479,17 @@ Item {
                                         if (sink.audio.muted) sink.audio.muted = false;
                                     } else if (wheel.angleDelta.y < 0) {
                                         sink.audio.volume = Math.max(0.0, sink.audio.volume - step);
+                                    }
+                                }
+                            } else if (osd.activeType === "microphone") {
+                                var source = osd.activeSource;
+                                if (source && source.audio) {
+                                    var micStep = 0.05;
+                                    if (wheel.angleDelta.y > 0) {
+                                        source.audio.volume = Math.min(1.0, source.audio.volume + micStep);
+                                        if (source.audio.muted) source.audio.muted = false;
+                                    } else if (wheel.angleDelta.y < 0) {
+                                        source.audio.volume = Math.max(0.0, source.audio.volume - micStep);
                                     }
                                 }
                             } else if (osd.activeType === "brightness") {

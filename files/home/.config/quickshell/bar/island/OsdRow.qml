@@ -74,6 +74,59 @@ Row {
         }
     }
 
+    // Microphone
+    Row {
+        id: micBlock
+        spacing: Theme.spSm
+        anchors.verticalCenter: parent.verticalCenter
+
+        property bool isActive: osd.micOsdActive
+        width: isActive ? (micIcon.implicitWidth + spacing + host.osdBarWidth) : 0
+        opacity: isActive ? 1.0 : 0.0
+        scale: isActive ? 1.0 : 0.90
+        visible: width > 0
+
+        Behavior on opacity { NumberAnimation { duration: Theme.durMed; easing.type: Easing.OutCubic } }
+        Behavior on scale { NumberAnimation { duration: Theme.durMed; easing.type: Easing.OutCubic } }
+
+        Text {
+            id: micIcon
+            text: osd.getMicIcon()
+            font.family: Theme.font
+            font.pixelSize: 14
+            color: osd.micMuted ? Theme.rose : Theme.ink
+            anchors.verticalCenter: parent.verticalCenter
+        }
+
+        Item {
+            width: host.osdBarWidth
+            height: 8
+            anchors.verticalCenter: parent.verticalCenter
+
+            Rectangle {
+                anchors.fill: parent
+                radius: 4
+                color: Qt.rgba(0, 0, 0, Theme.isDark ? 0.32 : 0.12)
+                border.color: Theme.line
+                border.width: 1.0
+
+                Rectangle {
+                    anchors.left: parent.left
+                    anchors.top: parent.top
+                    anchors.bottom: parent.bottom
+                    anchors.margins: 1.0
+                    width: Math.max(0, (parent.width - 2.0) * (osd.micMuted ? 0.0 : osd.micLevel))
+                    radius: 3
+                    color: Theme.ink
+
+                    Behavior on width {
+                        NumberAnimation { duration: Theme.durFast; easing.type: Easing.OutCubic }
+                    }
+                }
+            }
+        }
+    }
+
     // Brightness
     Row {
         id: brightnessBlock

@@ -176,6 +176,36 @@ reboot
   </tr>
 </table>
 
+<br>
+
+## Customize
+
+Open the settings panel (dashboard, then the gear) for the common changes:
+
+- **Appearance → Interface scale** grows the whole shell, including text, icons and controls. Press the reload button next to it to apply.
+- **Appearance → Show bar on** puts the bar on the primary monitor, every monitor, or only the monitors you pick.
+- **Shortcuts** rebinds the built-in shortcuts. Changes are written to `~/.config/hypr/hyprland.lua` and reloaded immediately. That file is replaced when you reinstall Bruteon.
+
+For keybinds, autostarts and decoration changes that should survive updates, edit `~/.config/hypr/custom.lua` (or use **System → Edit overrides** in Settings). It is loaded after the main Hyprland config and is never overwritten by `install.sh`. Closing the editor from Settings reloads Hyprland, or run `hyprctl reload` yourself. The settings from the panel are stored in `~/.config/quickshell/data/settings.json`, which is also kept on reinstall.
+
+<br>
+
+## Uninstall
+
+Run the uninstaller from the same clone:
+
+```sh
+./uninstall.sh
+```
+
+It removes the files Bruteon installed, the generated theme files and the SDDM login theme. Packages, your `~/.bruteon-backup` folders, `~/.config/hypr/custom.lua` and your avatar are kept. Options:
+
+- `--restore` puts your previous configs back from the newest backup
+- `--no-system` keeps the login screen theme and system files
+- `--no-wallpapers` keeps the wallpapers that came with Bruteon
+- `--dry-run` lists what would be removed without changing anything
+- `--yes` skips the confirmation prompt
+
 
 <br>
 

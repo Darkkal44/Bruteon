@@ -1,4 +1,6 @@
 {
+    "barMode": 0,
+    "barMonitors": "",
     "btAutoConnect": true,
     "clock24": true,
     "darkFrom": 19,
@@ -8,5 +10,6 @@
     "shadowDepth": 1,
     "tempF": false,
     "themeMode": 1,
+    "uiScale": 1.0,
     "visualizer": true
 }
